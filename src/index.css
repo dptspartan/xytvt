@@ -1,13 +1,111 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@font-face {
+  font-family: 'BirthdayWish';
+  /* FIX 1: Simplify path and use quotes around the file path */
+  src: url('./fonts/bdayfont.ttf') format('truetype'); /* Use 'truetype' for .ttf format */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; 
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/*
+ * Place this CSS in your global stylesheet (e.g., src/index.css)
+ * where you import Tailwind.
+ *
+ * NOTE: The primary liquid movement is controlled by the JavaScript
+ * useEffect hook updating the SVG feTurbulence element.
+ * This CSS is provided if you wanted a more traditional CSS animation
+ * for other elements, or if you intended to use CSS for the movement.
+ */
+
+/* Define the custom keyframe animation */
+@keyframes swirl {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Define a new utility class using @layer utilities (Optional but good practice) */
+@layer utilities {
+  .animate-swirl {
+    animation: swirl 4s linear infinite;
+  }
+}
+
+/* src/index.css or your main stylesheet */
+
+/* ... (Your existing @font-face and @tailwind rules) ... */
+
+/* Define the crown shape using pseudo-elements on the new wrapper div */
+.crown-shape {
+  /* This creates the base of the crown */
+  background-color: transparent;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+/* Create the spikes of the crown using before/after for two outer spikes */
+.crown-shape::before,
+.crown-shape::after {
+  content: '';
+  position: absolute;
+  top: -15px; /* Adjust to move spikes upward */
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 25px solid #FFD700; /* Gold color spike */
+}
+
+.crown-shape::before {
+  left: 5%; /* Position the left spike */
+}
+
+.crown-shape::after {
+  right: 5%; /* Position the right spike */
+}
+
+/* To create a middle spike, we'll use the main crown-shape div itself or a slightly more complex design */
+/* For simplicity, let's add one more spike using a direct child element inside the crown-shape div in the JSX: */
+
+/* Update the crown-shape div in JSX to include the middle spike: */
+
+/*
+    <div 
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1/2 z-30 crown-shape"
+    >
+        <div className="middle-spike"></div>
+    </div>
+*/
+
+/* And add the CSS for the middle spike: */
+.middle-spike {
+  position: absolute;
+  top: -20px; /* Make it slightly taller */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 30px solid #FFD700; /* Gold color spike */
+}
+
+@keyframes rotate-flower {
+  /* Start state: anchored to corner (translate) and at 0 degrees */
+  from {
+    transform: translate(50%, -50%) rotate(0deg);
+  }
+  /* End state: anchored to corner (translate) and at 360 degrees */
+  to {
+    transform: translate(50%, -50%) rotate(360deg);
+  }
 }

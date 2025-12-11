@@ -1,0 +1,20 @@
+{
+  "files": {
+    "main.css": "/xytvt/static/css/main.5900d5fe.css",
+    "main.js": "/xytvt/static/js/main.7c3ccdfa.js",
+    "static/js/453.4be732e6.chunk.js": "/xytvt/static/js/453.4be732e6.chunk.js",
+    "static/media/test.png": "/xytvt/static/media/test.b3b7ae75c12ffc2a3789.png",
+    "static/media/bdayfont.ttf": "/xytvt/static/media/bdayfont.e44eb6bf4ce380aeae6b.ttf",
+    "static/media/sahar.jpg": "/xytvt/static/media/sahar.810a3d0d403f2bb31694.jpg",
+    "static/media/us.jpg": "/xytvt/static/media/us.76966e08d3b5d5331bea.jpg",
+    "static/media/us 2.jpg": "/xytvt/static/media/us 2.3ae3384eb40103700410.jpg",
+    "index.html": "/xytvt/index.html",
+    "main.5900d5fe.css.map": "/xytvt/static/css/main.5900d5fe.css.map",
+    "main.7c3ccdfa.js.map": "/xytvt/static/js/main.7c3ccdfa.js.map",
+    "453.4be732e6.chunk.js.map": "/xytvt/static/js/453.4be732e6.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.5900d5fe.css",
+    "static/js/main.7c3ccdfa.js"
+  ]
+}
